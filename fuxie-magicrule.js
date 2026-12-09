@@ -62,6 +62,9 @@ const baseConfig = {
       '+.local',
       'time.*.com',
       'ntp.*.com',
+      // cloudflared 会缓存隧道边缘节点 IP，跳过 Fake-IP 避免内核重启后旧映射失效断连。
+      '+.argotunnel.com',
+      '+.cftunnel.com',
       'rule-set:site-private',
       'rule-set:site-cn',
       'rule-set:fakeipfilter_cn',
